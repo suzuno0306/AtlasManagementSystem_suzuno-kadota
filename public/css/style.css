@@ -137,12 +137,23 @@ li {
 
 .like_btn,
 .un_like_btn {
-  cursor: pointer;
+    cursor: pointer;
+}
+
+.like_btn {
+    color: #999999;
+    font-weight: 400;
+}
+
+.like_btn.fa-heart::before {
+    font-weight: 400;
+    font-family: "Font Awesome 5 Free";
 }
 
 .un_like,
 .un_like_btn {
-  color: #E2254D;
+    color: #E2254D;
+    font-weight: 900;
 }
 
 .error_message {
