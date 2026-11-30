@@ -94,16 +94,23 @@ public function postDelete($id)
 }
     public function mainCategoryCreate(Request $request){
 
-        MainCategory::create(['main_category' => $request->main_category_name]);
-        return redirect()->route('post.input');
-    }
+    $request->validate([
+        'main_category_name' => 'required|string',
+    ], [
+        'main_category_name.required' => 'メインカテゴリーは必ず入力してください。',
+    ]);
+
+    MainCategory::create(['main_category' => $request->main_category_name]);
+    return redirect()->route('post.input');
+}
 public function subCategoryCreate(Request $request){
 	$request->validate([
         'main_category_id' => 'required|exists:main_categories,id',
 	'sub_category_name' => 'required|string|max:60',
 	], [
 	'main_category_id.required' => 'メインカテゴリーを選択してください。',
-	'sub_category_name.required' => 'サブカテゴリーを入力してください。',
+	'sub_category_name.required' => 'サブカテゴリーは必ず入力してください。',
+
 	'sub_category_name.max' => 'サブカテゴリーは60文字以内で入力してください。',
 	]);
     SubCategory::create([
