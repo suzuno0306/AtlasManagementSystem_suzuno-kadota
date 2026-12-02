@@ -125,7 +125,7 @@ public function subCategoryCreate(Request $request){
 	    $request->validate([
     'comment' => 'required|string',
 ], [
-    'comment.required' => 'コメントを入力してください。',
+    'comment.required' => 'コメントは必ず入力してください。',
     'comment.string' => 'コメントは文字列で入力してください。',
 ]);
         PostComment::create([

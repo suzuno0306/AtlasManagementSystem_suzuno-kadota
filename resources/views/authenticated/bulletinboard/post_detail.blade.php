@@ -1,19 +1,29 @@
 <x-sidebar>
 <div class="vh-100 d-flex">
   <div class="w-50 mt-5">
-    <div class="m-3 detail_container">
+    <div class="m-3 ml-4 detail_container" style="border-radius:10px;">
       <div class="p-3">
-        <div class="detail_inner_head">
+
+    @error('post_title')
+        <span class="error_message">{{ $message }}</span>
+    @enderror
+
+    <div class="detail_inner_head">
           <div>
-          </div>
+    @foreach($post->subCategories as $sub_category)
+        <span style="background-color:#00a9cc; color:#fff; font-size:12px; padding:4px 8px; border-radius:5px;">
+            {{ $sub_category->sub_category }}
+        </span>
+    @endforeach
+</div>
           <div>
     @if (Auth::id() === $post->user_id)
-        <span class="edit-modal-open"
+        <span class="edit-modal-open btn btn-primary"
               post_title="{{ $post->post_title }}"
               post_body="{{ $post->post }}"
               post_id="{{ $post->id }}">編集</span>
 
-        <a href="{{ route('post.delete', ['id' => $post->id]) }}"
+        <a class="btn btn-danger" href="{{ route('post.delete', ['id' => $post->id]) }}"
            onclick="return confirm('この投稿を削除しますか？')">削除</a>
     @endif
 </div>
@@ -47,15 +57,17 @@
     </div>
   </div>
   <div class="w-50 p-3">
-    <div class="comment_container border m-5">
+    <div class="comment_container border mt-5 mb-5 ml-3 mr-4" style="border-radius:10px;">
       <div class="comment_area p-3">
-        <p class="m-0">コメントする</p>
-        <textarea class="w-100" name="comment" form="commentRequest"></textarea>
-	@error('comment')
-    <p>{{ $message }}</p>
+        @error('comment')
+    <span class="error_message">{{ $message }}</span>
 @enderror
+<p class="m-0">コメントする</p>
+<textarea class="w-100" name="comment" form="commentRequest"></textarea>
         <input type="hidden" name="post_id" form="commentRequest" value="{{ $post->id }}">
-        <input type="submit" class="btn btn-primary" form="commentRequest" value="投稿">
+        <div class="text-right">
+    <input type="submit" class="btn btn-primary" form="commentRequest" value="投稿">
+</div>
         <form action="{{ route('comment.create') }}" method="post" id="commentRequest">{{ csrf_field() }}</form>
       </div>
     </div>
@@ -63,24 +75,21 @@
 </div>
 <div class="modal js-modal">
   <div class="modal__bg js-modal-close"></div>
-  <div class="modal__content">
+  <div class="modal__content" style="padding: 25px 40px;">
     <form action="{{ route('post.edit') }}" method="post">
       <div class="w-100">
-        <div class="modal-inner-title w-50 m-auto">
-    <input type="text" name="post_title" placeholder="タイトル" class="w-100">
+        <div class="modal-inner-title w-75 m-auto">
+    <input type="text" name="post_title" placeholder="タイトル" class="w-100" style="border: 1px solid #ddd;">
 
-    @error('post_title')
-        <p class="text-danger">{{ $message }}</p>
-    @enderror
 </div>
-        <div class="modal-inner-body w-50 m-auto pt-3 pb-3">
-    <textarea placeholder="投稿内容" name="post_body" class="w-100"></textarea>
+        <div class="modal-inner-body w-75 m-auto pt-3 pb-3">
+    <textarea placeholder="投稿内容" name="post_body" class="w-100" style="border: 1px solid #ddd;"></textarea>
 
     @error('post_body')
         <p class="text-danger">{{ $message }}</p>
     @enderror
 </div>
-        <div class="w-50 m-auto edit-modal-btn d-flex">
+        <div class="w-75 m-auto edit-modal-btn d-flex">
           <a class="js-modal-close btn btn-danger d-inline-block" href="">閉じる</a>
           <input type="hidden" class="edit-modal-hidden" name="post_id" value="">
           <input type="submit" class="btn btn-primary d-block" value="編集">
@@ -90,13 +99,13 @@
     </form>
   </div>
 </div>
-@if ($errors->has('post_title') || $errors->has('post_body'))
+@if ($errors->has('post_body'))
 <script>
 $(function () {
     $('.js-modal').fadeIn();
 
     $('.modal-inner-title input').val(@json(old('post_title')));
-    $('.modal-inner-body textarea').val(@json(old('post_body')));
+    $('.modal-inner-body textarea').val(@json(old('post_body') ?? ''));
     $('.edit-modal-hidden').val(@json(old('post_id')));
 });
 </script>
