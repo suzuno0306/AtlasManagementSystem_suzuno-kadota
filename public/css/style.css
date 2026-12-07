@@ -58,6 +58,60 @@ li {
 .profile_card p {
   margin-bottom: 15px;
 }
+/* 予約枠登録画面 */
+.reserve_setting_page {
+    width: 100%;
+    padding: 30px 0;
+}
+
+.reserve_setting_card {
+    width: 76%;
+    margin: 0 auto;
+    padding: 35px;
+    background: #FFF;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    box-sizing: border-box;
+}
+
+.reserve_setting_card .adjust-table {
+    width: 100% !important;
+    margin: 0 auto;
+}
+
+.reserve_setting_button {
+    margin-top: 15px;
+}
+
+.reserve_setting_title {
+    text-align: center;
+    font-size: 18px;
+    color: #494949;
+    margin-bottom: 15px;
+}
+
+/* 曜日の色 */
+.reserve_setting_card th:nth-child(6) {
+    color: #0000FF;
+}
+
+.reserve_setting_card th:nth-child(7) {
+    color: #FF0000;
+}
+
+/* 予約枠の入力欄 */
+.reserve_setting_card .adjust-table td input {
+    width: 50px;
+    border: 1px solid #DEE2E6;
+    border-radius: 2px;
+    text-align: center;
+}
+
+/* 入力不可の予約枠 */
+.reserve_setting_card .adjust-table td input:disabled {
+    background: #EEE;
+    color: #999;
+}
 
 /* スクール予約関連 */
 .day-blank {
