@@ -38,6 +38,27 @@ li {
   background: #FFF;
 }
 
+/* プロフィール詳細画面 */
+.profile_page {
+  padding: 15px;
+}
+
+.profile_area {
+  width: 100%;
+}
+
+.profile_card {
+  width: 75%;
+  margin: 40px auto 0;
+  padding: 15px;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+.profile_card p {
+  margin-bottom: 15px;
+}
+
 /* スクール予約関連 */
 .day-blank {
   background: #D3D3D3;
@@ -411,11 +432,49 @@ li {
     cursor: pointer;
 }
 .subject_edit_btn {
-  font-size: 12px;
-  color: #0000FF;
+  font-size: 14px;
+  color: #03AAD2;
   cursor: pointer;
+}
+
+.subject_arrow {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-left: 5px;
+  border-right: 2px solid #03AAD2;
+  border-bottom: 2px solid #03AAD2;
+  transform: rotate(45deg);
+  transition: transform 0.3s;
+}
+
+.subject_arrow.open {
+  transform: rotate(225deg);
 }
 
 .subject_inner {
   display: none;
+  padding-top: 10px;
+}
+
+.subject_form {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.profile_subject_item {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.profile_subject_item label {
+  margin-bottom: 0;
+}
+
+.subject_form .btn {
+  font-size: 12px;
+  padding: 5px 10px;
 }
