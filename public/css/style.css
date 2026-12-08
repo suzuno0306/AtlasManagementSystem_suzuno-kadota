@@ -168,6 +168,78 @@ li {
 .school_reserve_button {
     margin-top: 15px;
 }
+
+/* スクール予約確認画面 */
+.reserve_confirm_page {
+    width: 100%;
+    padding: 30px 0;
+}
+
+.reserve_confirm_card {
+    width: 76%;
+    margin: 0 auto;
+    padding: 35px;
+    background: #FFF;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    box-sizing: border-box;
+}
+
+.reserve_confirm_title {
+    text-align: center;
+    font-size: 18px;
+    color: #494949;
+    margin-bottom: 15px;
+}
+
+.reserve_confirm_card .table {
+    width: 100%;
+    margin-bottom: 0;
+    table-layout: fixed;
+}
+
+.reserve_confirm_card th,
+.reserve_confirm_card td {
+    border: 1px solid #DEE2E6;
+}
+
+.reserve_confirm_card th:nth-child(6) {
+    color: #0000FF;
+}
+
+.reserve_confirm_card th:nth-child(7) {
+    color: #FF0000;
+}
+
+.reserve_confirm_card td {
+    height: 110px;
+    vertical-align: top;
+}
+
+.reserve_confirm_card .day_part {
+    font-size: 12px;
+}
+
+.reserve_confirm_card .day_part a {
+    color: #00ACCC;
+}
+
+.reserve_confirm_card .reserve_confirm_parts {
+    width: 60%;
+    margin: 0 auto;
+}
+
+.reserve_confirm_card .reserve_confirm_parts .day_part {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #494949;
+}
+
+.reserve_confirm_card .reserve_confirm_parts .day_part a {
+    color: #00ACCC;
+}
+
 /* スクール予約関連 */
 .day-blank {
   background: #D3D3D3;
