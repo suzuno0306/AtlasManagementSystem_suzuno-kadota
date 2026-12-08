@@ -240,6 +240,61 @@ li {
     color: #00ACCC;
 }
 
+/* スクール予約詳細確認画面 */
+.reserve_detail_page {
+    width: 100%;
+    padding: 90px 0;
+}
+
+.reserve_detail_area {
+    width: 76%;
+    margin: 0 auto;
+}
+
+.reserve_detail_title {
+    font-size: 18px;
+    color: #494949;
+    margin-bottom: 15px;
+}
+
+.reserve_detail_card {
+    background: #FFF;
+    padding: 8px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+.reserve_detail_table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    text-align: center;
+}
+
+.reserve_detail_table th {
+    background: #00ACCC;
+    color: #FFF;
+    padding: 5px;
+}
+
+.reserve_detail_table td {
+    padding: 12px 5px;
+    color: #494949;
+    border-bottom: 1px solid #DEE2E6;
+}
+
+.reserve_detail_table th:first-child {
+    width: 12%;
+}
+
+.reserve_detail_table tbody tr:nth-child(odd) {
+    background: #FFF;
+}
+
+.reserve_detail_table tbody tr:nth-child(even) {
+    background: #E0F3F7;
+}
+
 /* スクール予約関連 */
 .day-blank {
   background: #D3D3D3;
