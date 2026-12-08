@@ -113,6 +113,61 @@ li {
     color: #999;
 }
 
+/* スクール予約画面 */
+.school_reserve_page {
+    width: 100%;
+    padding: 30px 0;
+}
+
+.school_reserve_card {
+    width: 76%;
+    margin: 0 auto;
+    padding: 35px;
+    background: #FFF;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    box-sizing: border-box;
+}
+
+.school_reserve_title {
+    text-align: center;
+    font-size: 18px;
+    color: #494949;
+    margin-bottom: 15px;
+}
+
+.school_reserve_card .table {
+    width: 100%;
+    margin-bottom: 0;
+    table-layout: fixed;
+}
+
+.school_reserve_card th,
+.school_reserve_card td {
+    border: 1px solid #DEE2E6;
+}
+
+.school_reserve_card th:nth-child(6) {
+    color: #0000FF;
+}
+
+.school_reserve_card th:nth-child(7) {
+    color: #FF0000;
+}
+
+.school_reserve_card .calendar-td {
+    min-width: 0;
+    height: 90px;
+    vertical-align: top;
+}
+
+.school_reserve_card select {
+    width: 75% !important;
+}
+
+.school_reserve_button {
+    margin-top: 15px;
+}
 /* スクール予約関連 */
 .day-blank {
   background: #D3D3D3;
